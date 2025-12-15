@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Landing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: #000;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #f5f5f5;
+    }
+
+    body { display: block; min-height: 100%; }
+
+    .stage { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+
+    .backdrop {
+      position: absolute;
+      inset: 0;
+      background: url("./rick.png") center center / cover no-repeat;
+      z-index: 0;
+      filter: brightness(0.95);
+      opacity: 0;
+      transition: opacity 4s ease;
+    }
+
+    .backdrop.show { opacity: 1; }
+
+    .fade {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 1.5s ease;
+    }
+
+    .message {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 2;
+      text-align: center;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+
+    .message span {
+      display: block;
+    }
+
+    .message .content {
+      width: 80vw;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      transform: translateY(8vh);
+      transition: transform 0.8s ease;
+    }
+
+    .message .content.rise {
+      transform: translateY(0);
+    }
+
+    .logo {
+      display: block;
+      width: clamp(140px, 22vw, 280px);
+      margin: 0 auto 1rem;
+      filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.45));
+    }
+
+    .cta {
+      margin-top: 1.2rem;
+      font-size: clamp(1.1rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      text-transform: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .cta.show {
+      opacity: 1;
+    }
+
+    .cta-label {
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .cta-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      font-size: clamp(1rem, 2.4vw, 1.6rem);
+      font-weight: 800;
+    }
+
+    .cta-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.1rem 1.1rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .cta-links a:hover {
+      opacity: 0.8;
+    }
+
+    .divider {
+      opacity: 0.7;
+      padding: 0 1.1rem;
+    }
+
+    .section {
+      min-height: 80vh;
+      padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 8vw, 10rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      justify-content: center;
+    }
+
+    .section h2 {
+      font-size: clamp(2.8rem, 5.6vw, 4.1rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: clamp(0.6rem, 2vw, 1.2rem);
+    }
+
+    .section p {
+      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+      max-width: 800px;
+      line-height: 1.6;
+      color: #dcdcdc;
+      margin-bottom: 0.6rem;
+    }
+
+    .section.wingman,
+    .section.why,
+    .section.setup {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+
+    .section.setup {
+      min-height: auto;
+      padding-top: clamp(6rem, 10vw, 12rem);
+      padding-bottom: clamp(6rem, 10vw, 12rem);
+    }
+
+    .wingman-copy,
+    .wingman-cta,
+    .why-visual,
+    .why-copy,
+    .setup-copy,
+    .setup-visual,
+    .setup-tasks {
+      flex: 1 1 50%;
+    }
+
+    .setup-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .wingman-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.35s ease;
+      padding: clamp(1rem, 3vw, 2rem);
+      height: 100%;
+      min-height: 60vh;
+    }
+
+    .image-fill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+    }
+
+    .section.why {
+      background: #f3f3f3;
+      color: #111;
+    }
+
+    .why-copy h2 {
+      font-size: clamp(3rem, 6vw, 4.8rem);
+    }
+
+    .why-copy p {
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      color: #1a1a1a;
+    }
+
+    .why-quote {
+      font-style: italic;
+      opacity: 0.85;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .why-takeaway {
+      font-weight: 700;
+      font-style: italic;
+      margin-top: 1.5rem;
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    }
+
+    .why-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.35));
+    }
+
+    .prompt-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .prompt-card + .prompt-card {
+      margin-top: 1.4rem;
+    }
+
+    .prompt-card code {
+      display: block;
+      white-space: pre-wrap;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: #f1f1f1;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      color: #fff;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .prompt-label {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .prompt-card.light {
+      background: #fff;
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .prompt-card.light code {
+      color: #111;
+    }
+
+    .prompt-card.light .prompt-label {
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    .prompt-card.light .copy-btn {
+      border-color: rgba(0, 0, 0, 0.4);
+      color: #111;
+    }
+
+    .prompt-card.light .copy-btn:hover,
+    .prompt-card.light .copy-btn:focus-visible {
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .section-intro {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      letter-spacing: 0.03em;
+      text-transform: none;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 780px;
+    }
+
+    .section.light .section-intro {
+      color: rgba(0, 0, 0, 0.7);
+    }
+
+    .section.why .section-intro {
+      color: rgba(0, 0, 0, 0.75);
+    }
+
+    .section.prompts,
+    .section.kanban,
+    .section.timeline,
+    .section.gamify,
+    .section.wingman-work {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+
+    .prompts-copy,
+    .prompts-cards,
+    .kanban-prompts,
+    .kanban-visual,
+    .timeline-copy,
+    .timeline-prompts,
+    .wingman-work-copy,
+    .wingman-work-prompts {
+      flex: 1 1 50%;
+    }
+
+    .kanban-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60vh;
+      position: relative;
+    }
+
+    .image-fill img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .kanban-visual img {
+      filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.55));
+    }
+
+    .gamify-visual {
+      align-items: flex-start;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .gamify-visual .streak-callout {
+      position: static;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 0.45rem 1.2rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .wingman-cta img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.65));
+    }
+
+    .wingman-cta:hover,
+    .wingman-cta:focus-visible {
+      transform: translateY(-8px);
+    }
+
+    .footer {
+      padding: 2.5rem clamp(1.5rem, 8vw, 10rem);
+      background: #050505;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #9c9c9c;
+      letter-spacing: 0.05em;
+    }
+
+    .section[data-tone="one"] { background: #191919; }
+    .section[data-tone="two"] { background: #111; }
+    .section[data-tone="three"] { background: #0b0b0b; }
+    .section[data-tone="four"] { background: #050505; }
+    .section.light { background: #fff; color: #111; }
+    .section.light p { color: #383838; }
+    .section.wingman { background: #1c1c1c; }
+    .section.prompts { background: #0e0e0e; }
+    .section.congrats { background: #151515; }
+    .section.kanban { background: #080808; }
+    .section.timeline { background: #101010; }
+    .section.gamify { background: #060606; }
+    .section.wingman-work { background: #0c0c0c; }
+    .section.where-next {
+      background: #020202;
+      text-align: center;
+    }
+
+    .where-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1rem, 3vw, 2rem);
+      margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .where-card {
+      padding: clamp(0.5rem, 1.5vw, 1rem);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      position: relative;
+    }
+
+    .where-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #3cba92, #0ba360);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    .where-card.blue::before {
+      background: linear-gradient(135deg, #00f2fe, #4facfe);
+    }
+
+    .where-card.green::before {
+      background: linear-gradient(135deg, #0ba360, #3cba92);
+    }
+
+    .where-card:hover::before {
+      opacity: 1;
+    }
+
+    .where-card-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .where-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .message .content { width: 95vw; }
+      .section.wingman,
+      .section.why,
+      .section.setup,
+      .section.kanban { flex-direction: column; text-align: center; }
+      .wingman-copy p { margin: 0 auto; }
+      .why-copy p { margin: 0 auto; }
+      .where-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+    <div class="message">
+      <div class="content">
+        <img src="./logo.png" alt="Other Stuff Logo" class="logo" />
+        <span>NOW YOU'RE</span>
+        <span>VIBE CODING</span>
+        <div class="cta" id="cta">
+          <div class="cta-label">Learn more about...</div>
+          <div class="cta-links">
+            <a href="https://otherstuff.ai" target="_blank" rel="noopener">Other Stuff</a>
+            <span class="divider">|</span>
+            <a href="https://www.thewayofcode.com/" target="_blank" rel="noopener">Vibes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fade" id="fade" aria-hidden="true"></div>
+  </div>
+  <section class="section why">
+    <div class="why-visual image-fill">
+      <img src="./why.png" alt="Walking figure collage" />
+    </div>
+    <div class="why-copy">
+      <h2>Why</h2>
+      <p class="section-intro">Motion beats theory. Every stride shakes loose another thought. Learn by doing.</p>
+      <p>It is solved by walking.</p>
+      <p>To move forwards, we must, move forwards.</p>
+      <p>Actions speak louder than words.</p>
+      <p>Make it exist first. Then make it good.</p>
+      <p class="why-takeaway">Solvitur Ambulando</p>
+    </div>
+  </section>
+  <section class="section wingman" data-tone="one">
+    <div class="wingman-copy">
+      <h2>Meet Wingman</h2>
+      <p class="section-intro">Wingman will help you handle the heavy lifting so you can focus on what you want to build and why.</p>
+      <p>Wingman is an AI agent manager, built to put agents to work in your business.</p>
+      <p>Click the icon to begin and follow your sheet for log in instructions.</p>
+    </div>
+    <a class="wingman-cta image-fill" href="https://wm.otherstuff.ai" target="_blank" rel="noopener" aria-label="Launch Wingman">
+      <img src="./wingman.png" alt="" aria-hidden="true" />
+    </a>
+  </section>
+  <section class="section light setup" data-tone="two">
+    <div class="setup-copy">
+      <h2>Lets get setup</h2>
+      <p class="section-intro">We're devs today, so lets cheat by taking an open source project and working from there! This lets us build on the work of others and take care of securiyt and best practices.</p>
+    </div>
+    <div class="setup-tasks">
+      <p>1. Follow the instructions on your print out.</p>
+      <p>2. Setup a new app and click clone the repo using the link below:</p>
+      <div class="prompt-card light">
+        <div class="prompt-label">Clone URL</div>
+        <button class="copy-btn" data-copy="https://github.com/humansinstitute/starter-todo.git">Copy</button>
+        <code>https://github.com/humansinstitute/starter-todo.git</code>
+      </div>
+      <p>3. Give it a name you'll want to open tomorrow and LFG!</p>
+    </div>
+  </section>
+  <section class="section prompts" data-tone="three">
+    <div class="prompts-copy">
+      <h2>Lets start small</h2>
+      <p class="section-intro">Warm up with tiny prompts before going big. Small wins build momentum. Big changes tends to break things in secret. Stack a few tweaks to understand how the system reacts.</p>
+      <p>Give your self some todo's and lets see how it works then we can start personalising things around here!</p>
+    </div>
+    <div class="prompts-cards">
+      <div class="prompt-card">
+        <div class="prompt-label">Change title</div>
+        <button class="copy-btn" data-copy="Make this change quickly. Identify the title and change it to: &quot;________&quot; Review /docs/ui.md for guidance.">Copy</button>
+        <code>Make this change quickly. Identify the title and change it to: "________" Review /docs/ui.md for guidance.</code>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">Change the color</div>
+        <button class="copy-btn" data-copy="Can you update the stylesheet quickly to make the colour of this site ________ Review /docs/ui.md for guidance.">Copy</button>
+        <code>Can you update the stylesheet quickly to make the colour of this site ________ Review /docs/ui.md for guidance.</code>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">Update priority selection</div>
+        <button class="copy-btn" data-copy="Can you edit the current priority levels that are used in both the DB and the front end from ( Rock | Pebble | Sand ) to ( High | Medium | Low ) Refer to docs/data_model.md for the status changes.">Copy</button>
+        <code>Can you edit the current priority levels that are used in both the DB and the front end from ( Rock | Pebble | Sand ) to ( High | Medium | Low ) Refer to docs/data_model.md for the status changes.</code>
+      </div>
+    </div>
+  </section>
+  <section class="section congrats" data-tone="four" style="min-height: 40vh; text-align: center;">
+    <h2>Congratulations, you're now a vibe coder</h2>
+  </section>
+  <section class="section kanban" data-tone="four">
+    <div class="kanban-prompts">
+      <h2>Kanban Board</h2>
+      <p class="section-intro">Some peopel like a post it note. No judgement, you'd be surprised the amount of GDP that relies on small pieces of coloured paper on a wall. If you love colourful squares with weak glue, we've got your back!</p>
+      <br />
+      <div class="prompt-card">
+        <div class="prompt-label">Setup a Kanban Board</div>
+        <button class="copy-btn" data-copy="This is cool but I would like an option to view this list like Kanban board where each column is the status of the task? I should be able to move the task status by dragging the task into a new column. Can I have a switch next to archive that lets me flip between the two views list and kanban?">Copy</button>
+        <code>This is cool but I would like an option to view this list like Kanban board where each column is the status of the task? I should be able to move the task status by dragging the task into a new column. Can I have a switch next to archive that lets me flip between the two views list and kanban?</code>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">Some potential bugfixes but lets see</div>
+        <button class="copy-btn" data-copy="Dragging and dropping updates the status but is not refreshing the view. The board should refresh after each action. Can we make this refresh automatically please.">Copy</button>
+        <code>Dragging and dropping updates the status but is not refreshing the view. The board should refresh after each action. Can we make this refresh automatically please.</code>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">Modal editing</div>
+        <button class="copy-btn" data-copy="On kanaban I should still be able to click on a todo to pull up and edit the details. Perhaps open these in a modal?">Copy</button>
+        <code>On kanaban I should still be able to click on a todo to pull up and edit the details. Perhaps open these in a modal?</code>
+      </div>
+    </div>
+    <div class="kanban-visual image-fill">
+      <img src="./kanban.png" alt="Kanban board preview" />
+    </div>
+  </section>
+  <section class="section timeline" data-tone="four">
+    <div class="timeline-copy">
+      <h2>Timeline Grouping</h2>
+      <p class="section-intro">Time-box every move to calm the chaos. Lists and priotities can be decidcing. Sometimes you need to focus on what maters now.</p>
+      <p>Time is important, lots of todos don't tell you everything, so bucket them by time and drag tasks into now, week, and month buckets for quick prioritisation.</p>
+    </div>
+    <div class="timeline-prompts">
+      <div class="prompt-card">
+        <div class="prompt-label">Timeline view</div>
+        <button class="copy-btn" data-copy="Sometimes I care more about time. Can you show me all my todo's in a timeline where we have 4 columns. Now, This week, next week and next month. Anything that is not got a date should be in a list view underneath. This will let me quickly prioritise the remaining items into the appropriate time horizon. I should access to this view by clicking a view switcher drop down that shows the name of the current view and then on click shows available views then which ever one I click on loads that view. Now should show all todays todos and any overdue todos. When I drag a todo into a particular time bucket assign it to the last possible date in that bucket.">Copy</button>
+        <code>Sometimes I care more about time. Can you show me all my todo's in a timeline where we have 4 columns. Now, This week, next week and next month. Anything that is not got a date should be in a list view underneath.
+
+This will let me quickly prioritise the remaining items into the appropriate time horizon.
+
+I should access to this view by clicking a view switcher drop down that shows the name of the current view and then on click shows available views then which ever one I click on loads that view.
+
+Now should show all todays todos and any overdue todos.
+
+When I drag a todo into a particular time bucket assign it to the last possible date in that bucket.</code>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">Calendar View</div>
+        <button class="copy-btn" data-copy="Add a monthly calendar interface that displays all todo items on their due dates. Let me drag tasks between days to reschedule them, and when I click a day, show the full list with quick edit actions.">Copy</button>
+        <code>Add a monthly calendar interface that displays all todo items on their due dates. Let me drag tasks between days to reschedule them, and when I click a day, show the full list with quick edit actions.</code>
+      </div>
+    </div>
+  </section>
+  <section class="section gamify" data-tone="four">
+    <div class="kanban-prompts">
+      <h2>Gamify</h2>
+      <p class="section-intro">Make progress addictive so motivation shows up daily. Visualize momentum and streaks so you never lose sight of effort. Reward tiny wins until they become instinct.</p>
+      <div class="prompt-card">
+        <div class="prompt-label">Daily Heatmap</div>
+        <button class="copy-btn" data-copy="I want a GitHub-style completion tracker that shows a full year's grid (horizontal scroll) of every day and whether a task was ticked off. The greener the square, the more tasks completed that day.">Copy</button>
+        <code>I want a GitHub-style completion tracker that shows a full year's grid (horizontal scroll) of every day and whether a task was ticked off. The greener the square, the more tasks completed that day.</code>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">Task streak</div>
+        <button class="copy-btn" data-copy="Track a daily streak: every day I complete at least one task, extend the streak; if I miss a day, reset it. Surface the streak prominently and retain the &quot;best yet&quot; streak. Make sure the SQLite data model captures the data needed for these streak calculations.">Copy</button>
+        <code>Track a daily streak: every day I complete at least one task, extend the streak; if I miss a day, reset it. Surface the streak prominently and retain the "best yet" streak. Make sure the SQLite data model captures the data needed for these streak calculations.</code>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">Example streak UI</div>
+        <button class="copy-btn" data-copy="Next to the GitHub-style heatmap, show a live example streak card that displays today's streak count, longest streak, and a simple sparkline of the last 14 days.">Copy</button>
+        <code>Next to the GitHub-style heatmap, show a live example streak card that displays today's streak count, longest streak, and a simple sparkline of the last 14 days.</code>
+      </div>
+    </div>
+    <div class="kanban-visual image-fill gamify-visual">
+      <div class="streak-callout">🔥 5 Days!</div>
+      <img src="./gamify.png" alt="Gamify interface reference" />
+    </div>
+  </section>
+  <section class="section wingman-work" data-tone="four">
+    <div class="wingman-work-copy">
+      <h2>Put Wingman to work for you!</h2>
+      <p class="section-intro">It's great that Wingman can stand up an app, but the goal is to let it join the business. Point it at real tasks and invite it to add value where teams feel pressure.</p>
+      <p>For this next task we're going to use a goose agent, not to code, but to follow a process and give you daily summary of your tasks, like a hard working assistant!</p>
+    </div>
+    <div class="wingman-work-prompts">
+      <div class="prompt-card">
+        <div class="prompt-label">Agent feedback</div>
+        <button class="copy-btn" data-copy="I want you to do three things in succession ensuring that each is done before you move on. \n\n1. Review the API in docs/agent_api_spec.md which will tell you how to read my todos and update summaries, these are two seperate api calls. \n\n2. Please read my current todos for my logged in id/npub is: ------ the app is on PORT --------. \n\n3. Please review all my upcoming todos, and POST back a summary a daily and weekly summary for me to review in the app.">Copy</button>
+        <code>I want you to do three things in succession ensuring that each is done before you move on. 
+
+1. Review the API in docs/agent_api_spec.md which will tell you how to read my todos and update summaries, these are two seperate api calls. 
+
+2. Please read my current todos for my logged in id/npub is: ------ the app is on PORT --------. 
+
+3. Please review all my upcoming todos, and POST back a summary a daily and weekly summary for me to review in the app.</code>
+      </div>
+    </div>
+  </section>
+  <section class="section where-next" data-tone="four">
+    <h2>Where Next</h2>
+    <div class="where-grid">
+      <div class="where-card blue">
+        <span class="where-card-inner">
+          <img src="./touch-dont-look.png" alt="Touch Don't Look showcase" />
+        </span>
+      </div>
+      <a class="where-card blue" href="https://speedrun.otherstuff.ai" target="_blank" rel="noopener" aria-label="Explore Speed Run">
+        <span class="where-card-inner">
+          <img src="./speed-run.png" alt="Speed Run challenge" />
+        </span>
+      </a>
+      <a class="where-card green" href="https://speedrun.otherstuff.ai" target="_blank" rel="noopener" aria-label="Explore Marginal Gains">
+        <span class="where-card-inner">
+          <img src="./marginal-gains.png" alt="Marginal Gains concept" />
+        </span>
+      </a>
+    </div>
+  </section>
+  <footer class="footer">
+    <a href="https://otherstuff.ai" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">
+      Vibed with love - OtherStuff.ai
+    </a>
+  </footer>
+  <script>
+    window.addEventListener("load", () => {
+      const fade = document.getElementById("fade");
+      const cta = document.getElementById("cta");
+      const backdrop = document.getElementById("backdrop");
+
+      // Fade in the image over 4s.
+      requestAnimationFrame(() => backdrop.classList.add("show"));
+
+      // Reveal CTA shortly after load.
+      setTimeout(() => {
+        cta.classList.add("show");
+        document.querySelector(".message .content")?.classList.add("rise");
+      }, 1500);
+
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const fallbackCopy = (text) => {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      };
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const content = btn.getAttribute("data-copy") || "";
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(content);
+            } else {
+              fallbackCopy(content);
+            }
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+          } catch (err) {
+            console.error(err);
+            fallbackCopy(content);
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+          }
+        });
+      });
+
+    });
+  </script>
+</body>
+</html>
