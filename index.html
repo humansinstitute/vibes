@@ -403,6 +403,70 @@
       filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.65));
     }
 
+    .section.mobile {
+      background: linear-gradient(135deg, #fdfdfd, #f1f4f8);
+      color: #0b0b0b;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .section.mobile p {
+      color: #2c2c2c;
+    }
+
+    .section.mobile .section-intro {
+      color: rgba(0, 0, 0, 0.65);
+    }
+
+    .mobile-visual {
+      flex: 1 1 45%;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      min-height: 280px;
+      border: 2px dashed rgba(0, 0, 0, 0.1);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.04));
+      color: rgba(0, 0, 0, 0.45);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .mobile-copy {
+      flex: 1 1 55%;
+    }
+
+    .mobile-steps {
+      list-style: decimal;
+      margin-left: 1.4rem;
+      display: grid;
+      gap: 0.7rem;
+      font-size: clamp(1.1rem, 2.3vw, 1.5rem);
+      color: #1f1f1f;
+    }
+
+    .mobile-steps li::marker {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .section.mobile-dev {
+      background: #0a0a0a;
+      text-align: center;
+    }
+
     .wingman-cta:hover,
     .wingman-cta:focus-visible {
       transform: translateY(-8px);
@@ -492,10 +556,12 @@
       .section.wingman,
       .section.why,
       .section.setup,
-      .section.kanban { flex-direction: column; text-align: center; }
+      .section.kanban,
+      .section.mobile { flex-direction: column; text-align: center; }
       .wingman-copy p { margin: 0 auto; }
       .why-copy p { margin: 0 auto; }
       .where-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .photo-placeholder { min-height: 200px; }
     }
   </style>
 </head>
@@ -586,6 +652,23 @@
   </section>
   <section class="section congrats" data-tone="four" style="min-height: 40vh; text-align: center;">
     <h2>Congratulations, you're now a vibe coder</h2>
+  </section>
+  <section class="section mobile">
+    <div class="mobile-visual">
+      <div class="photo-placeholder" aria-hidden="true">Space for your photo</div>
+    </div>
+    <div class="mobile-copy">
+      <h2>TAKE IT MOBILE</h2>
+      <p class="section-intro">Hand the experience to your phone so you can keep building on the move.</p>
+      <ol class="mobile-steps">
+        <li>Click the avatar in the top right</li>
+        <li>Select 'Show Login QR'</li>
+        <li>Scan this with your phone camera to open!</li>
+      </ol>
+    </div>
+  </section>
+  <section class="section mobile-dev" style="min-height: 30vh;">
+    <h2>Now you're a mobile app developer!</h2>
   </section>
   <section class="section kanban" data-tone="four">
     <div class="kanban-prompts">
