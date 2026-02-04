@@ -620,7 +620,7 @@
       <p>Wingman is an AI agent manager, built to put agents to work in your business.</p>
       <p>Click the icon to begin and follow your sheet for log in instructions.</p>
     </div>
-    <a class="wingman-cta image-fill" href="https://wingman.otherstuff.ai" target="_blank" rel="noopener" aria-label="Launch Wingman">
+    <a class="wingman-cta image-fill" href="https://wm1.otherstuff.ai" target="_blank" rel="noopener" aria-label="Launch Wingman">
       <img src="./wingman.png" alt="" aria-hidden="true" />
     </a>
   </section>
@@ -630,7 +630,7 @@
       <p class="section-intro">We're devs today, so lets cheat by taking an open source project and working from there! This lets us build on the work of others and take care of securiyt and best practices.</p>
     </div>
     <div class="setup-tasks">
-      <p>1. Follow the instructions on your print out.</p>
+      <p>1. Login to wingman from <a href="https://welcome.otherstuff.ai target="_blank" >https://welcome.otherstuff.ai</a>.</p>
       <p>2. Setup a new app and click clone the repo using the link below:</p>
       <div class="prompt-card light">
         <div class="prompt-label">Clone URL</div>
@@ -696,13 +696,13 @@
       </div>
       <div class="prompt-card">
         <div class="prompt-label">Some potential bugfixes but lets see</div>
-        <button class="copy-btn" data-copy="Dragging and dropping updates the status but is not refreshing the view. The board should refresh after each action. Can we make this refresh automatically please.">Copy</button>
-        <code>Dragging and dropping updates the status but is not refreshing the view. The board should refresh after each action. Can we make this refresh automatically please.</code>
+        <button class="copy-btn" data-copy="Dragging and dropping updates the status but is slow on updating the view. Can we ensure taht the board data is refreshed after each action, e.g. a drag instantly updartes the state of the todo. Can we make this refresh automatically please.">Copy</button>
+        <code>Dragging and dropping updates the status but is slow on updating the view. Can we ensure taht the board data is refreshed after each action, e.g. a drag instantly updartes the state of the todo. Can we make this refresh automatically please.</code>
       </div>
       <div class="prompt-card">
         <div class="prompt-label">Modal editing</div>
-        <button class="copy-btn" data-copy="On kanaban I should still be able to click on a todo to pull up and edit the details. Perhaps open these in a modal?">Copy</button>
-        <code>On kanaban I should still be able to click on a todo to pull up and edit the details. Perhaps open these in a modal?</code>
+        <button class="copy-btn" data-copy="On kanaban I should still be able to click on a todo to pull up and edit the details. Perhaps open these in a modal? Can we reuse the same form we already have for editing a task and on close it should return to the kanban view.">Copy</button>
+        <code>On kanaban I should still be able to click on a todo to pull up and edit the details. Perhaps open these in a modal? Can we reuse the same form we already have for editing a task and on close it should return to the kanban view.</code>
       </div>
     </div>
     <div class="kanban-visual image-fill">
@@ -718,7 +718,7 @@
     <div class="timeline-prompts">
       <div class="prompt-card">
         <div class="prompt-label">Timeline view</div>
-        <button class="copy-btn" data-copy="Sometimes I care more about time. Can you show me all my todo's in a timeline where we have 4 columns. Now, This week, next week and next month. Anything that is not got a date should be in a list view underneath. This will let me quickly prioritise the remaining items into the appropriate time horizon. I should access to this view by clicking a view switcher drop down that shows the name of the current view and then on click shows available views then which ever one I click on loads that view. Now should show all todays todos and any overdue todos. When I drag a todo into a particular time bucket assign it to the last possible date in that bucket.">Copy</button>
+        <button class="copy-btn" data-copy="Sometimes I care more about time. Can you show me all my todo's in a timeline where we have 4 columns. Now, This week, next week and next month. Anything that is not got a date should be in a list view underneath. This will let me quickly prioritise the remaining items into the appropriate time horizon. I should access to this view by clicking a view switcher drop down that shows the name of the current view and then on click shows available views then which ever one I click on loads that view. Now should show all todays todos and any overdue todos. When I drag a todo into a particular time bucket assign it to the last possible date in that bucket. I should also be able to open up a todo from the timeline using the same todo edit modal and when I close it should return to this timeline view.">Copy</button>
         <code>Sometimes I care more about time. Can you show me all my todo's in a timeline where we have 4 columns. Now, This week, next week and next month. Anything that is not got a date should be in a list view underneath.
 
 This will let me quickly prioritise the remaining items into the appropriate time horizon.
@@ -778,6 +778,19 @@ When I drag a todo into a particular time bucket assign it to the last possible 
 2. Please read my current todos for my logged in id/npub is: ------ the app is on PORT --------. 
 
 3. Please review all my upcoming todos, and POST back a summary a daily and weekly summary for me to review in the app.</code>
+      </div>
+    </div>
+        <div class="wingman-work-prompts">
+      <div class="prompt-card">
+        <div class="prompt-label">Agent Planning</div>
+        <button class="copy-btn" data-copy="I want you to do three things in succession ensuring that each is done before you move on. \n\n1. Review the API in docs/agent_api_spec.md which will tell you how to add tasks for me using the API. \n\n2. Create a plan for me to _________ 3. Submit each task in the plan to me where me id/npub is: ------ the app is on PORT --------. \n\n">Copy</button>
+        <code>I want you to do three things in succession ensuring that each is done before you move on. Do not use sub agents. 
+
+1. Review the API in docs/agent_api_spec.md which will tell you how to add tasks for me using the API. 
+
+2. Create a plan for me to _________. 
+
+3. Submit each task in the plan to me where me id/npub is: ------ the app is on PORT --------. 
       </div>
     </div>
   </section>
